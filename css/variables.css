@@ -1,0 +1,19 @@
+/* ==========================================================================
+   1. THIẾT LẬP BIẾN MÀU & CƠ BẢN (60 FPS GPU-ACCELERATED TRANSITIONS)
+   ========================================================================== */
+:root {
+  --bg-page: #f4f7fb;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-neutral: #cbd5e1;
+  --focus-ring: rgba(37, 99, 235, 0.16);
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --valid: #16a34a;
+  --valid-bg: #f0fdf4;
+  --valid-ring: rgba(22, 163, 74, 0.15);
+  --invalid: #dc2626;
+  --invalid-bg: #fef2f2;
+  --invalid-ring: rgba(220, 38, 38, 0.15);
+}

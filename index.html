@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FormKit – Smart Form &amp; Real-time Visual Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/form.css">
+<link rel="stylesheet" href="css/feedback.css">
+<link rel="stylesheet" href="css/password-meter.css">
+<link rel="stylesheet" href="css/suggestions.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<!-- Bộ icon dùng chung (SVG sprite) -->
+<svg class="sr-only" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></g></symbol>
+  <symbol id="i-bad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+</svg>
+
+<main>
+  <h1>Tạo tài khoản</h1>
+  <p class="sub">Điền thông tin bên dưới. Mỗi ô được kiểm tra ngay khi bạn gõ.</p>
+  <div class="card">
+    <form id="form" novalidate>
+      <div class="prog"><span id="count">0/4 mục hợp lệ</span><div class="bar"><i id="barfill"></i></div></div>
+      <div class="banner hidden" id="restored"><span>Đã khôi phục bản nháp trước đó.</span><button type="button" class="link" id="clear">Xóa nháp</button></div>
+
+      <div class="field">
+        <label for="name">Họ và tên <span id="nameCharCount" class="field-meta"></span></label>
+        <div class="ctl">
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" aria-describedby="name-msg">
+          <svg class="ico ok" aria-hidden="true"><use href="#i-ok"/></svg>
+          <svg class="ico bad" aria-hidden="true"><use href="#i-bad"/></svg>
+        </div>
+        <p class="msg" id="name-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="ctl">
+          <input id="email" name="email" type="text" inputmode="email" autocomplete="off" placeholder="ten@gmail.com" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" aria-describedby="email-msg">
+          <svg class="ico ok" aria-hidden="true"><use href="#i-ok"/></svg>
+          <svg class="ico bad" aria-hidden="true"><use href="#i-bad"/></svg>
+          <ul class="sugg hidden" id="sugg" role="listbox"></ul>
+        </div>
+        <p class="msg" id="email-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Số điện thoại</label>
+        <div class="ctl">
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0912345678" aria-describedby="phone-msg">
+          <svg class="ico ok" aria-hidden="true"><use href="#i-ok"/></svg>
+          <svg class="ico bad" aria-hidden="true"><use href="#i-bad"/></svg>
+        </div>
+        <span id="carrierBadge" class="field-meta">Đầu số: 03, 05, 07, 08, 09</span>
+        <p class="msg" id="phone-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="field pw">
+        <label for="pw">Mật khẩu</label>
+        <div class="ctl">
+          <input id="pw" name="pw" type="password" autocomplete="new-password" placeholder="Ít nhất 8 ký tự" aria-describedby="pw-msg">
+          <svg class="ico ok" aria-hidden="true"><use href="#i-ok"/></svg>
+          <svg class="ico bad" aria-hidden="true"><use href="#i-bad"/></svg>
+          <button type="button" class="eye" id="eye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg width="20" height="20" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        </div>
+        <div class="meter" id="meter" data-l="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="mlabel" id="mlabel" data-l="0" aria-live="polite"></p>
+        <ul class="rules" id="rules">
+          <li data-rule="length">Từ 8 ký tự</li>
+          <li data-rule="lower">Chữ thường (a–z)</li>
+          <li data-rule="upper">Chữ hoa (A–Z)</li>
+          <li data-rule="number">Chữ số (0–9)</li>
+          <li data-rule="special">Ký tự đặc biệt (tùy chọn)</li>
+        </ul>
+        <p class="msg" id="pw-msg" aria-live="polite"></p>
+      </div>
+
+      <button class="btn" type="submit">Tạo tài khoản</button>
+      <div class="foot"><span id="saved">Bản nháp chưa lưu (mật khẩu không bao giờ được lưu)</span><span id="lat">Phản hồi: –</span></div>
+    </form>
+
+    <div class="done" id="done" tabindex="-1">
+      <svg class="tick" aria-hidden="true"><use href="#i-ok"/></svg>
+      <h2 id="hello"></h2>
+      <p class="sub" id="doneinfo"></p>
+      <button type="button" class="btn" id="again">Nhập tài khoản khác</button>
+    </div>
+  </div>
+</main>
+
+<!-- Thứ tự nạp quan trọng: config trước, main sau cùng. Không dùng type="module" để mở được bằng file:// -->
+<script src="js/config.js"></script>
+<script src="js/validators.js"></script>
+<script src="js/password-meter.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

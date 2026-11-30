@@ -1,0 +1,15 @@
+@media (max-width: 420px) {
+  .card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .foot {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rules {
+    grid-template-columns: 1fr;
+  }
+}
