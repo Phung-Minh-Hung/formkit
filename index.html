@@ -81,7 +81,23 @@
         </ul>
         <p class="msg" id="pw-msg" aria-live="polite"></p>
       </div>
-
+<div class="field" id="otpFieldGroup">
+        <label for="otpInput">Mã xác thực OTP (6 số) <span id="otpCountdown" class="field-meta"></span></label>
+        <div class="ctl" style="display: flex; gap: 8px; align-items: center;">
+          <input
+            id="otpInput"
+            name="otp"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="Nhập mã 6 chữ số"
+            autocomplete="one-time-code"
+          />
+          <button type="button" class="btn" id="sendOtpBtn">Gửi mã OTP</button>
+          <button type="button" class="btn" id="verifyOtpBtn">Xác nhận</button>
+        </div>
+        <p class="msg" id="otpMsg" aria-live="polite"></p>
+      </div>
       <button class="btn" type="submit">Tạo tài khoản</button>
       <div class="foot"><span id="saved">Bản nháp chưa lưu (mật khẩu không bao giờ được lưu)</span><span id="lat">Phản hồi: –</span></div>
     </form>
@@ -97,6 +113,8 @@
 
 <!-- Thứ tự nạp quan trọng: config trước, main sau cùng. Không dùng type="module" để mở được bằng file:// -->
 <script src="js/config.js"></script>
+<script src="js/email.min.js"></script>
+<script src="js/otp.js"></script>
 <script src="js/validators.js"></script>
 <script src="js/password-meter.js"></script>
 <script src="js/main.js"></script>
