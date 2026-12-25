@@ -123,6 +123,15 @@
       badge.textContent = `Quốc gia: ${shownName} (+${names.callingCodeOf(parsedCountry)})`;
     }
 
+    if (parsed && parsed.isValid() && config.MOBILE_ONLY) {
+      const type = parsed.getType(); // undefined nếu thư viện không phân biệt được loại số
+      if (type && type !== 'MOBILE' && type !== 'FIXED_LINE_OR_MOBILE') {
+        return {
+          status: 'invalid',
+          message: `Đây không phải số di động của ${countryName}. Hãy nhập số di động để nhận mã OTP.`
+        };
+      }
+    }
     if (parsed && parsed.isValid()) {
       return { status: 'valid', message: `Số điện thoại hợp lệ (${parsed.formatInternational()}).` };
     }

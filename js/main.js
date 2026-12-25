@@ -112,6 +112,7 @@
   }
 
   function clearDraft() {
+    if (window.FormKit.otp && window.FormKit.otp.reset) window.FormKit.otp.reset();
     try {
       localStorage.removeItem(storageKey);
     } catch (error) {

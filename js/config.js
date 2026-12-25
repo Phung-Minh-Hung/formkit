@@ -31,6 +31,8 @@
 
   // Quốc gia mặc định của ô số điện thoại (mã ISO 3166-1 alpha-2)
   const DEFAULT_COUNTRY = 'VN';
+  // true: chỉ nhận số di động (vì OTP gửi qua SMS); false: nhận mọi loại số hợp lệ
+  const MOBILE_ONLY = true;
   const PHONE_BADGE_DEFAULT = 'Chọn quốc gia hoặc gõ số quốc tế bắt đầu bằng +';
 
   const defaultHints = {
@@ -45,6 +47,7 @@
     EMAIL_DOMAINS,
     VN_CARRIERS,
     DEFAULT_COUNTRY,
+    MOBILE_ONLY,
     PHONE_BADGE_DEFAULT,
     defaultHints
   };
